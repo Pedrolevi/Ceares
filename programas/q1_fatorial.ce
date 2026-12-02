@@ -1,0 +1,23 @@
+EI MACHO, PRESTA ATENÇÃO!
+
+FUXICO: Questão 1 - Fatorial de N via teclado (N <= 15)
+EI MACHO n É UM CABRA ESTRIBADO
+DIABÉISSO NUMERO "Digite um número natural N (menor ou igual a 15): " GUARDADO NO QUENGO DE n
+
+SE n MAIOR QUE 15 :
+    GAITAR "Arre-égua! O número tem que ser menor ou igual a 15!"
+AÍ DENTO :
+    SE n MENOR QUE 0 :
+        GAITAR "Vôte! Não existe fatorial de número negativo!"
+    AÍ DENTO :
+        EI MACHO fat É UM CABRA ESTRIBADO COM 1
+        EI MACHO i É UM CABRA ESTRIBADO COM 1
+        ARRUDIE ENQUANTO i MENOR OU IGUAL A n :
+            ESTRIBAR fat COM i
+            BOTAR PRA MOER i COM 1
+        ACABOU O ARRODEIO
+        GAITAR "O fatorial de ", n, " é: ", fat
+    VÔTE
+VÔTE
+
+CABÔ-SE O QUE ERA DOCE!

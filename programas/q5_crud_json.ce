@@ -1,0 +1,108 @@
+EI MACHO, PRESTA ATENÇÃO!
+
+FUXICO: Questão 5 - Sistema CRUD com lista de informações em JSON (bodega.json)
+GAITAR "================================================="
+GAITAR "=== SISTEMA DE BODEGA CEARENSE (CRUD EM JSON) ==="
+GAITAR "================================================="
+
+EI MACHO registros É UM CABRA CATREFA
+LER JSON DA BODEGA "bodega.json" GUARDADO NO QUENGO DE registros
+
+EI MACHO executando É UM CABRA CISMADO COM ARRETADO
+
+ARRUDIE ENQUANTO executando IGUAL A ARRETADO :
+    GAITAR ""
+    GAITAR "--- MENU DA BODEGA ---"
+    GAITAR "1. Cadastrar informação (Create)"
+    GAITAR "2. Listar informações (Read)"
+    GAITAR "3. Atualizar informação (Update)"
+    GAITAR "4. Deletar informação (Delete)"
+    GAITAR "5. Sair da Bodega"
+
+    EI MACHO opcao É UM CABRA ESTRIBADO
+    DIABÉISSO NUMERO "Escolha uma opção (1 a 5): " GUARDADO NO QUENGO DE opcao
+
+    FUXICO: 1. OPERACAO CREATE (CADASTRO)
+    SE opcao IGUAL A 1 :
+        EI MACHO nova_info É UM CABRA GASGUITO
+        DIABÉISSO "Digite a informação para cadastrar: " GUARDADO NO QUENGO DE nova_info
+
+        BOTE NO FINAL DA CATREFA registros COM nova_info
+        GRAVAR JSON NA BODEGA "bodega.json" COM registros
+        GAITAR ">> [CREATE] Informação cadastrada e salva no arquivo 'bodega.json'!"
+    VÔTE
+
+    FUXICO: 2. OPERACAO READ (LEITURA)
+    SE opcao IGUAL A 2 :
+        LER JSON DA BODEGA "bodega.json" GUARDADO NO QUENGO DE registros
+        EI MACHO qtd É UM CABRA ESTRIBADO COM TAMANHO(registros)
+        SE qtd IGUAL A 0 :
+            GAITAR ">> [READ] A bodega tá vazia, macho! Nenhuma informação cadastrada."
+        AÍ DENTO :
+            GAITAR ">> [READ] Informações cadastradas no 'bodega.json':"
+            EI MACHO idx É UM CABRA ESTRIBADO COM 0
+            ARRUDIE ENQUANTO idx MENOR QUE qtd :
+                EI MACHO item_atual É UM CABRA GASGUITO COM ITEM idx DA CATREFA registros
+                GAITAR "   Item [", idx, "]: ", item_atual
+                BOTAR PRA MOER idx COM 1
+            ACABOU O ARRODEIO
+        VÔTE
+    VÔTE
+
+    FUXICO: 3. OPERACAO UPDATE (ATUALIZACAO)
+    SE opcao IGUAL A 3 :
+        LER JSON DA BODEGA "bodega.json" GUARDADO NO QUENGO DE registros
+        EI MACHO qtd_up É UM CABRA ESTRIBADO COM TAMANHO(registros)
+        SE qtd_up IGUAL A 0 :
+            GAITAR ">> [UPDATE] A bodega tá vazia! Num tem nada pra atualizar."
+        AÍ DENTO :
+            EI MACHO pos_up É UM CABRA ESTRIBADO
+            DIABÉISSO NUMERO "Digite o índice do item para atualizar: " GUARDADO NO QUENGO DE pos_up
+            SE pos_up MENOR QUE 0 :
+                GAITAR ">> [UPDATE] Índice inválido, macho!"
+            AÍ DENTO :
+                SE pos_up MAIOR OU IGUAL A qtd_up :
+                    GAITAR ">> [UPDATE] Esse índice não existe na bodega!"
+                AÍ DENTO :
+                    EI MACHO info_atualizada É UM CABRA GASGUITO
+                    DIABÉISSO "Digite a nova informação: " GUARDADO NO QUENGO DE info_atualizada
+
+                    BOTE info_atualizada NA POSIÇÃO pos_up DA CATREFA registros
+                    GRAVAR JSON NA BODEGA "bodega.json" COM registros
+                    GAITAR ">> [UPDATE] Informação atualizada com sucesso no 'bodega.json'!"
+                VÔTE
+            VÔTE
+        VÔTE
+    VÔTE
+
+    FUXICO: 4. OPERACAO DELETE (DELECAO)
+    SE opcao IGUAL A 4 :
+        LER JSON DA BODEGA "bodega.json" GUARDADO NO QUENGO DE registros
+        EI MACHO qtd_del É UM CABRA ESTRIBADO COM TAMANHO(registros)
+        SE qtd_del IGUAL A 0 :
+            GAITAR ">> [DELETE] A bodega tá vazia! Num tem nada pra deletar."
+        AÍ DENTO :
+            EI MACHO pos_del É UM CABRA ESTRIBADO
+            DIABÉISSO NUMERO "Digite o índice do item para deletar: " GUARDADO NO QUENGO DE pos_del
+            SE pos_del MENOR QUE 0 :
+                GAITAR ">> [DELETE] Índice inválido, macho!"
+            AÍ DENTO :
+                SE pos_del MAIOR OU IGUAL A qtd_del :
+                    GAITAR ">> [DELETE] Esse índice não existe na bodega!"
+                AÍ DENTO :
+                    REMOVA DA CATREFA registros NA POSIÇÃO pos_del
+                    GRAVAR JSON NA BODEGA "bodega.json" COM registros
+                    GAITAR ">> [DELETE] Informação rebolada no mato (deletada) com sucesso!"
+                VÔTE
+            VÔTE
+        VÔTE
+    VÔTE
+
+    FUXICO: 5. SAIR
+    SE opcao IGUAL A 5 :
+        BOTE ARIADO NO QUENGO DE executando
+        GAITAR "Saindo da bodega... Até logo, cabra bom!"
+    VÔTE
+ACABOU O ARRODEIO
+
+CABÔ-SE O QUE ERA DOCE!

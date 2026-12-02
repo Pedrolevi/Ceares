@@ -1,8 +1,10 @@
-numero = 7
-i = 1
+import json, os
+
+numero: int = 7
+i: int = 1
 print("=== TABUADA DO CABRA DA PESTE (TABUADA DO 7) ===")
 while i <= 10 :
-    res = numero * i
+    res: int = numero * i
     print(numero, " x ", i, " = ", res)
     i += 1
-print("Tabuada calculada nos trincas!")
+print("Tabuada calculada nos trinques!")

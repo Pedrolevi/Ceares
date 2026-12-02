@@ -1,4 +1,6 @@
-garrafas = 99
+import json, os
+
+garrafas: int = 99
 while garrafas > 0 :
     if garrafas > 1 :
         print(garrafas, "garrafas de cerveja no muro,", garrafas, "garrafas de cerveja.")

@@ -1,0 +1,47 @@
+EI MACHO, PRESTA ATENÇÃO!
+
+FUXICO: Questão 4 - Ordenação de lista com N valores inteiros (N < 100)
+EI MACHO n É UM CABRA ESTRIBADO
+DIABÉISSO NUMERO "Digite a quantidade N de valores (natural menor que 100): " GUARDADO NO QUENGO DE n
+
+SE n MENOR QUE 0 :
+    GAITAR "Vôte! N tem que ser um número natural (maior ou igual a 0)!"
+AÍ DENTO :
+    SE n MAIOR OU IGUAL A 100 :
+        GAITAR "Arre-égua! N tem que ser menor que 100!"
+    AÍ DENTO :
+        EI MACHO lista É UM CABRA CATREFA
+        EI MACHO k É UM CABRA ESTRIBADO COM 0
+        ARRUDIE ENQUANTO k MENOR QUE n :
+            EI MACHO valor É UM CABRA ESTRIBADO
+            DIABÉISSO NUMERO "Digite um valor inteiro: " GUARDADO NO QUENGO DE valor
+            BOTE NO FINAL DA CATREFA lista COM valor
+            BOTAR PRA MOER k COM 1
+        ACABOU O ARRODEIO
+
+        GAITAR "=== ORDENAÇÃO DE LISTA (CATREFA) ==="
+        GAITAR "Tamanho da lista N = ", n
+        GAITAR "Lista antes de ordenar: ", lista
+
+        EI MACHO i É UM CABRA ESTRIBADO COM 0
+        ARRUDIE ENQUANTO i MENOR QUE n :
+            EI MACHO j É UM CABRA ESTRIBADO COM 0
+            EI MACHO limite É UM CABRA ESTRIBADO COM n MENOS i MENOS 1
+            ARRUDIE ENQUANTO j MENOR QUE limite :
+                EI MACHO proximo É UM CABRA ESTRIBADO COM j MAIS 1
+                EI MACHO val_atual É UM CABRA ESTRIBADO COM ITEM j DA CATREFA lista
+                EI MACHO val_prox É UM CABRA ESTRIBADO COM ITEM proximo DA CATREFA lista
+                SE val_atual MAIOR QUE val_prox :
+                    BOTE val_prox NA POSIÇÃO j DA CATREFA lista
+                    BOTE val_atual NA POSIÇÃO proximo DA CATREFA lista
+                VÔTE
+                BOTAR PRA MOER j COM 1
+            ACABOU O ARRODEIO
+            BOTAR PRA MOER i COM 1
+        ACABOU O ARRODEIO
+
+        GAITAR "Lista depois de ordenada: ", lista
+    VÔTE
+VÔTE
+
+CABÔ-SE O QUE ERA DOCE!

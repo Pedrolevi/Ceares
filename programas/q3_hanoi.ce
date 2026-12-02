@@ -1,0 +1,25 @@
+EI MACHO, PRESTA ATENÇÃO!
+
+FUXICO: Questão 3 - Torre de Hanói para 6 discos (63 movimentos)
+EI MACHO total_movimentos É UM CABRA ESTRIBADO COM 0
+
+MUNGANGA resolver_hanoi COM (discos, origem, destino, auxiliar) :
+    AVISE QUE total_movimentos É GLOBAL
+    SE discos IGUAL A 1 :
+        GAITAR "Mover disco 1 da Torre ", origem, " para a Torre ", destino
+        BOTAR PRA MOER total_movimentos COM 1
+    AÍ DENTO :
+        EI MACHO d_menos É UM CABRA ESTRIBADO COM discos MENOS 1
+        CHAMAR A MUNGANGA resolver_hanoi COM (d_menos, origem, auxiliar, destino)
+        GAITAR "Mover disco ", discos, " da Torre ", origem, " para a Torre ", destino
+        BOTAR PRA MOER total_movimentos COM 1
+        CHAMAR A MUNGANGA resolver_hanoi COM (d_menos, auxiliar, destino, origem)
+    VÔTE
+ACABOU A MUNGANGA
+
+GAITAR "=== RESOLVENDO TORRE DE HANOI (6 DISCOS) ==="
+CHAMAR A MUNGANGA resolver_hanoi COM (6, "A", "C", "B")
+GAITAR ""
+GAITAR "Total de movimentos realizados: ", total_movimentos
+
+CABÔ-SE O QUE ERA DOCE!

@@ -1,0 +1,35 @@
+EI MACHO, PRESTA ATENÇÃO!
+
+FUXICO: Questão 2 - N-ésima posição de Fibonacci (1 <= N <= 10)
+EI MACHO n É UM CABRA ESTRIBADO
+DIABÉISSO NUMERO "Digite a posição N da sequência de Fibonacci (entre 1 e 10): " GUARDADO NO QUENGO DE n
+
+SE n MENOR QUE 1 :
+    GAITAR "Vôte! A posição tem que ser entre 1 e 10!"
+AÍ DENTO :
+    SE n MAIOR QUE 10 :
+        GAITAR "Arre-égua! O número N tem que ser no máximo 10!"
+    AÍ DENTO :
+        SE n IGUAL A 1 :
+            GAITAR "O valor na posição ", n, " é: 1"
+        AÍ DENTO :
+            SE n IGUAL A 2 :
+                GAITAR "O valor na posição ", n, " é: 1"
+            AÍ DENTO :
+                EI MACHO a É UM CABRA ESTRIBADO COM 1
+                EI MACHO b É UM CABRA ESTRIBADO COM 1
+                EI MACHO atual É UM CABRA ESTRIBADO COM 0
+                EI MACHO cont É UM CABRA ESTRIBADO COM 3
+                ARRUDIE ENQUANTO cont MENOR OU IGUAL A n :
+                    BOTE a MAIS b NO QUENGO DE atual
+                    BOTE b NO QUENGO DE a
+                    BOTE atual NO QUENGO DE b
+                    BOTAR PRA MOER cont COM 1
+                ACABOU O ARRODEIO
+                GAITAR "O valor na posição ", n, " é: ", atual
+            VÔTE
+        VÔTE
+    VÔTE
+VÔTE
+
+CABÔ-SE O QUE ERA DOCE!

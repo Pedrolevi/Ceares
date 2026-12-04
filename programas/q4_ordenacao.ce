@@ -1,6 +1,5 @@
 EI MACHO, PRESTA ATENÇÃO!
 
-FUXICO: Questão 4 - Ordenação de lista com N valores inteiros (N < 100)
 EI MACHO n É UM CABRA ESTRIBADO
 DIABÉISSO NUMERO "Digite a quantidade N de valores (natural menor que 100): " GUARDADO NO QUENGO DE n
 
@@ -19,7 +18,8 @@ AÍ DENTO :
             BOTAR PRA MOER k COM 1
         ACABOU O ARRODEIO
 
-        GAITAR "=== ORDENAÇÃO DE LISTA (CATREFA) ==="
+        GAITAR "Um nordestino passou por aqui!!!"
+        GAITAR "ORDENAÇÃO DE LISTA (CATREFA)"
         GAITAR "Tamanho da lista N = ", n
         GAITAR "Lista antes de ordenar: ", lista
 

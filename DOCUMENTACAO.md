@@ -3,6 +3,7 @@
 **Referência das gírias:** [Dicionário Cearês da ABIH-CE](https://www.abih-ce.com.br/dicionario-ceares)  
 **Extensão dos arquivos:** `.ce`  
 **Linguagem de destino:** Python 3 (`.py`)  
+**Propósito:** Geral (Turing-completa: variáveis, condicionais, laços, funções recursivas, listas, entrada/saída e arquivos)  
 
 ## 👥 Integrantes da Equipe
 - Nome: PEDRO LEVI MOURA XIMENES - Matrícula: 592812
@@ -44,14 +45,25 @@ Comentários são considerados fuxicos (fofocas) e são ignorados pelo tradutor:
 
 ### 3.2. Declaração e Atribuição
 - `EI MACHO <var> É UM CABRA <tipo> COM <valor>`
-- `EI MACHO <var> É UM CABRA <tipo>` *(inicia vazio/zerado)*
-- `BOTE <expressao> NO QUENGO DE <var>`
+- `EI MACHO <var> É UM CABRA <tipo>` *(inicia com o valor padrão do tipo: `0`, `""`, `ARIADO` ou `[]`)*
+- `BOTE <expressao> NO QUENGO DE <var>` *(guarda um novo valor "no quengo" da variável já declarada)*
+
+Exemplos:
+```ceares
+EI MACHO idade É UM CABRA ESTRIBADO COM 20
+EI MACHO nome É UM CABRA GASGUITO COM "Chico"
+EI MACHO ligado É UM CABRA CISMADO COM ARRETADO
+EI MACHO notas É UM CABRA CATREFA COM [7, 8, 10]
+BOTE idade MAIS 1 NO QUENGO DE idade
+```
 
 ### 3.3. Operações Aritméticas e Expressões
 - **Soma:** `BOTAR PRA MOER <var> COM <valor>`
 - **Subtração:** `RANCAR EM <var> COM <valor>`
 - **Multiplicação:** `ESTRIBAR <var> COM <valor>`
 - **Operadores em expressões:** `MAIS` (`+`), `MENOS` (`-`), `VEZES` (`*`), `IGUAL A` (`==`), `DIFERENTE DE` (`!=`), `MAIOR QUE` (`>`), `MENOR QUE` (`<`), `MAIOR OU IGUAL A` (`>=`), `MENOR OU IGUAL A` (`<=`).
+- **Valores literais:** números inteiros (`7`, `-3`), textos entre aspas (`"oxente"`), booleanos `ARRETADO` (verdadeiro) e `ARIADO` (falso) e listas entre colchetes (`[1, 2, 3]` ou `[]`).
+- **Listas em expressões:** `ITEM <indice> DA CATREFA <lista>` (lê um item) e `TAMANHO DA CATREFA <lista>` (quantidade de itens).
 
 ### 3.4. Entrada e Saída de Dados
 - **Impressão:** `GAITAR <argumentos>`
@@ -61,6 +73,7 @@ Comentários são considerados fuxicos (fofocas) e são ignorados pelo tradutor:
 ### 3.5. Controle de Fluxo
 - **Enquanto:** `ARRUDIE ENQUANTO <condicao> :` ... `ACABOU O ARRODEIO`
 - **Condicional:** `SE <condicao> :` ... `AÍ DENTO :` ... `VÔTE`
+- Cada bloco só pode ser fechado pelo seu próprio comando: `SE` fecha com `VÔTE`, `ARRUDIE ENQUANTO` fecha com `ACABOU O ARRODEIO` e `MUNGANGA` fecha com `ACABOU A MUNGANGA`. Cada `SE` aceita no máximo um `AÍ DENTO :`.
 
 ### 3.6. Funções (Mungangas)
 ```ceares
@@ -71,19 +84,67 @@ ACABOU A MUNGANGA
 
 CHAMAR A MUNGANGA nome_da_funcao COM (arg1, arg2)
 ```
+- `DEVOLVA O TROCO` e `AVISE QUE ... É GLOBAL` só podem aparecer dentro de uma `MUNGANGA`.
 
 ### 3.7. Listas (Catrefas) e Arquivos JSON (Bodega)
 - Inserir no final: `BOTE NO FINAL DA CATREFA <lista> COM <item>`
 - Remover por índice: `REMOVA DA CATREFA <lista> NA POSIÇÃO <indice>`
 - Atualizar índice: `BOTE <valor> NA POSIÇÃO <indice> DA CATREFA <lista>`
 - Ler índice em expressões: `ITEM <indice> DA CATREFA <lista>`
-- Tamanho: `TAMANHO(<lista>)` ou `COMPRIMENTO(<lista>)`
+- Tamanho: `TAMANHO DA CATREFA <lista>`
 - Salvar JSON: `GRAVAR JSON NA BODEGA <caminho_arquivo> COM <dados>`
-- Carregar JSON: `LER JSON DA BODEGA <caminho_arquivo> GUARDADO NO QUENGO DE <var>`
+- Carregar JSON: `LER JSON DA BODEGA <caminho_arquivo> GUARDADO NO QUENGO DE <var>` *(a variável deve ser uma `CATREFA`)*
 
 ---
 
-## 4. Dicionário de Termos Usados
+## 4. Como o Tradutor Funciona (Etapas de Compilação)
+
+O `tradutor.py` segue as mesmas etapas de um compilador, lendo o programa `.ce` linha por linha:
+
+1. **Análise léxica e sintática:** cada linha é comparada com os padrões de comando do Cearês (expressões regulares). Se nenhum padrão reconhece a linha, o tradutor para com `Comando não reconhecido`.
+2. **Análise semântica:**
+   - **Tabela de símbolos:** guarda o tipo de cada variável declarada com `EI MACHO`, e é usada para barrar atribuições incompatíveis (por exemplo, texto em um `ESTRIBADO`).
+   - **Pilha de blocos:** cada `SE`, `ARRUDIE ENQUANTO` e `MUNGANGA` é empilhado e só sai da pilha com o fechamento correto, garantindo que os blocos estejam bem aninhados.
+3. **Geração de código:** cada comando válido é convertido para a instrução equivalente em Python, com a indentação definida pela profundidade da pilha de blocos. O resultado é salvo em `exemplos_gerados/<nome>.py`.
+
+### Erros detectados durante a tradução
+| Erro | Exemplo |
+| :--- | :--- |
+| Falta de cabeçalho ou encerramento | programa sem `EI MACHO, PRESTA ATENÇÃO!` ou sem `CABÔ-SE O QUE ERA DOCE!` |
+| Comando não reconhecido | `IMPRIMA "oi"` |
+| Tipo desconhecido | `EI MACHO x É UM CABRA BANANA` |
+| Tipo incompatível | `EI MACHO x É UM CABRA ESTRIBADO COM "texto"` |
+| Bloco fechado pelo comando errado | `SE ... :` fechado com `ACABOU O ARRODEIO` |
+| Bloco não fechado | `ARRUDIE ENQUANTO ... :` sem `ACABOU O ARRODEIO` |
+| `AÍ DENTO :` fora de um `SE` (ou repetido) | dois `AÍ DENTO :` no mesmo `SE` |
+| Retorno ou global fora de função | `DEVOLVA O TROCO 1` fora de uma `MUNGANGA` |
+
+---
+
+## 4. Como o Tradutor Funciona (Etapas de Compilação)
+
+O `tradutor.py` segue as mesmas etapas de um compilador, lendo o programa `.ce` linha por linha:
+
+1. **Análise léxica e sintática:** cada linha é comparada com os padrões de comando do Cearês (expressões regulares). Se nenhum padrão reconhece a linha, o tradutor para com `Comando não reconhecido`.
+2. **Análise semântica:**
+   - **Tabela de símbolos:** guarda o tipo de cada variável declarada com `EI MACHO`, e é usada para barrar atribuições incompatíveis (por exemplo, texto em um `ESTRIBADO`).
+   - **Pilha de blocos:** cada `SE`, `ARRUDIE ENQUANTO` e `MUNGANGA` é empilhado e só sai da pilha com o fechamento correto, garantindo que os blocos estejam bem aninhados.
+3. **Geração de código:** cada comando válido é convertido para a instrução equivalente em Python, com a indentação definida pela profundidade da pilha de blocos. O resultado é salvo em `exemplos_gerados/<nome>.py`.
+
+### Erros detectados durante a tradução
+| Erro | Exemplo |
+| Falta de cabeçalho ou encerramento | programa sem `EI MACHO, PRESTA ATENÇÃO!` ou sem `CABÔ-SE O QUE ERA DOCE!` |
+| Comando não reconhecido | `IMPRIMA "oi"` |
+| Tipo desconhecido | `EI MACHO x É UM CABRA BANANA` |
+| Tipo incompatível | `EI MACHO x É UM CABRA ESTRIBADO COM "texto"` |
+| Bloco fechado pelo comando errado | `SE ... :` fechado com `ACABOU O ARRODEIO` |
+| Bloco não fechado | `ARRUDIE ENQUANTO ... :` sem `ACABOU O ARRODEIO` |
+| `AÍ DENTO :` fora de um `SE` (ou repetido) | dois `AÍ DENTO :` no mesmo `SE` |
+| Retorno ou global fora de função | `DEVOLVA O TROCO 1` fora de uma `MUNGANGA` |
+
+---
+
+## 5. Dicionário de Termos Usados
 
 - **Fuxico:** Fofoca, conversa fiada (comentários).
 - **Quengo:** Cabeça (memória das variáveis).
@@ -102,10 +163,8 @@ CHAMAR A MUNGANGA nome_da_funcao COM (arg1, arg2)
 
 ---
 
-## 5. Programas do Projeto 2
+## 6. Programas do Projeto 2
 
-| Questão | Arquivo Fonte | Descrição |
-| :--- | :--- | :--- |
 | **Q1** (1 ponto) | `programas/q1_fatorial.ce` | Fatorial de $N$ via teclado ($0 \le N \le 15$). |
 | **Q2** (2 pontos) | `programas/q2_fibonacci.ce` | $N$-ésima posição de Fibonacci ($1 \le N \le 10$). |
 | **Q3** (2 pontos) | `programas/q3_hanoi.ce` | Torre de Hanói para 6 discos (63 movimentos). |
@@ -114,7 +173,7 @@ CHAMAR A MUNGANGA nome_da_funcao COM (arg1, arg2)
 
 ---
 
-## 6. Como Executar os Programas
+## 7. Como Executar os Programas
 
 > **Nota (Linux/macOS):** Caso o comando `python` não exista no seu sistema operacional, substitua `python` por `python3` nos comandos abaixo (ex.: `python3 tradutor.py ...` ou `python3 testar.py`).
 

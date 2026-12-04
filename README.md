@@ -11,7 +11,7 @@ Linguagem esotérica baseada no [Dicionário Cearês da ABIH-CE](https://www.abi
 - Nome: LAYNY VITORIA CARLOS DE MORAIS - Matrícula: 558448
 
 ## Arquivos do Projeto
-- `tradutor.py`: Tradutor de código `.ce` para Python `.py` (com funções, listas, teclado, JSON e validação de tipos).
+- `tradutor.py`: Tradutor de código `.ce` para Python `.py`, organizado como um compilador (análise sintática, tabela de símbolos para tipos, pilha de blocos e geração de código).
 - `DOCUMENTACAO.md`: Documentação das regras, tipos, comandos e questões.
 - `testar.py`: Script para testar todos os programas automaticamente.
 - `programas/`:
@@ -31,6 +31,11 @@ Linguagem esotérica baseada no [Dicionário Cearês da ABIH-CE](https://www.abi
 ```bash
 # Testar todos os programas de uma vez:
 python testar.py
+
+# Ou executar os programas do Projeto 1 individualmente:
+python tradutor.py programas/ola_mundo.ce --run
+python tradutor.py programas/99_garrafas.ce --run
+python tradutor.py programas/tabuada.ce --run
 
 # Ou executar os programas do Projeto 2 individualmente:
 python tradutor.py programas/q1_fatorial.ce --run
